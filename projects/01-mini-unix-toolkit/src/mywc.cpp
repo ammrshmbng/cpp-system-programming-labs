@@ -1,5 +1,7 @@
 #include <fstream>
 #include <iostream>
+#include <sstream>
+#include <string>
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
@@ -8,20 +10,38 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    const char* filename = argv[1];
-
-    std::ifstream file(filename);
+    std::ifstream file(argv[1]);
 
     if (!file.is_open()) {
         std::cerr << "Error: Cannot open file\n";
         return 1;
     }
 
+    std::size_t lines = 0;
+    std::size_t words = 0;
+    std::size_t bytes = 0;
+
     std::string line;
 
     while (std::getline(file, line)) {
-        std::cout << line << '\n';
+        ++lines;
+        bytes += line.size();
+
+        if (!file.eof()) {
+            ++bytes;
+        }
+
+        std::istringstream stream(line);
+        std::string word;
+
+        while (stream >> word) {
+            ++words;
+        }
     }
+
+    std::cout << "Lines: " << lines << '\n';
+    std::cout << "Words: " << words << '\n';
+    std::cout << "Bytes: " << bytes << '\n';
 
     return 0;
 }
