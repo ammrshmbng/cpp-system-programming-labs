@@ -1,3 +1,4 @@
+
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -10,10 +11,13 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::ifstream file(argv[1]);
+    const char* filename = argv[1];
+
+    std::ifstream file(filename);
 
     if (!file.is_open()) {
-        std::cerr << "Error: Cannot open file\n";
+        std::cerr << "Error: Cannot open file: "
+                  << filename << '\n';
         return 1;
     }
 
@@ -37,6 +41,11 @@ int main(int argc, char* argv[]) {
         while (stream >> word) {
             ++words;
         }
+    }
+
+    if (file.bad()) {
+        std::cerr << "Error: Failed to read file\n";
+        return 1;
     }
 
     std::cout << "Lines: " << lines << '\n';
