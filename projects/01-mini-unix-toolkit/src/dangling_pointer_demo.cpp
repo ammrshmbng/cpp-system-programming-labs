@@ -6,13 +6,9 @@ int main() {
     std::cout << *data << '\n';
 
     delete data;
-    data = nullptr;
 
-    if (data != nullptr) {
-        std::cout << *data << '\n';
-    } else {
-        std::cout << "Pointer is empty\n";
-    }
+    // Dangerous!
+    std::cout << *data << '\n';
 
     return 0;
 }
