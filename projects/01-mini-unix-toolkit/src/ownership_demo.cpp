@@ -1,15 +1,14 @@
 #include <iostream>
+#include <memory>
 
-void process(int* data) {
-    std::cout << "Value: " << *data << '\n';
+void process(std::unique_ptr<int> data) {
+    std::cout << *data << '\n';
 }
 
 int main() {
-    int* data = new int(500);
+    auto data = std::make_unique<int>(500);
 
-    process(data);
-
-    delete data;
+    process(std::move(data));
 
     return 0;
 }
